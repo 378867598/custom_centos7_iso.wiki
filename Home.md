@@ -116,8 +116,6 @@ if (!$arch)
     print_usage ("Architecture not specified");
 }
 
-#### we always gather core and base; note that for CentOS 7, we also need
-#### to include the grub2 package, or installation will fail
 @desired_groups = ('core', 'base', 'grub2');
 foreach (@extra_groups_and_packages)
 {
@@ -167,9 +165,6 @@ foreach $group (@{$comps->{group}})
     $copied_groups{$group} = 1;
 }
 
-#### assume that any strings that weren't matched in the comps file's group list
-#### are actually packages
-
 foreach $group (@desired_groups)
 {
     if ($copied_groups{$group})
@@ -217,7 +212,9 @@ __TEXT__
 
 2.resolve_deps.pl
 
-#!/usr/bin/perl
+
+
+_#!/usr/bin/perl_
 
 my ($rpm_src_path, $rpm_dst_path, $arch) = @ARGV;
 
