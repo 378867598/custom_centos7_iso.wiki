@@ -40,7 +40,7 @@
     clearpart --none –initlabel   变为   clearpart --drives=sda --all –initlabel
     network  --hostname=localhost.localdomain变为   network  --device=lo --hostname=localhost.localdomain
 
- #这里面的驱动配置反映的是当前工作的centos7的硬件配置，如果要安装的机器硬件配置与当前的硬件配置不同。你需要从新修改ks.cfg文件
+ 这里面的驱动配置反映的是当前工作的centos7的硬件配置，如果要安装的机器硬件配置与当前的硬件配置不同。你需要从新修改ks.cfg文件
 
 二、    决定安装哪些包
 
