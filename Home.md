@@ -1,4 +1,4 @@
-精简centos7
+# 精简centos7
 
 需要一台centos7机器来定制iso文件。（跟要精简的iso版本要一致）
 
@@ -350,7 +350,7 @@ __TEXT__
 
 可能产生的故障
 
-1.安装过程中无法找到安装源
+1.dracut-initqueue[544]:warning dracut-initqueue timeout - starting timeout scripts
 
 
 解决方式：
