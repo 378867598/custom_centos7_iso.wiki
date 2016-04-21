@@ -93,119 +93,119 @@ mkisofs -o /root/custom.iso -b isolinux.bin -c boot.cat -no-emul-boot -boot-load
 1.gather_packages.pl
 
 
-_#!/usr/bin/perl_
+`_#!/usr/bin/perl_`
 
-use XML::Simple;
+`use XML::Simple;`
 
-my ($comps_file, $rpm_src_path, $rpm_dst_path, $arch, @extra_groups_and_packages) = @ARGV;
+`my ($comps_file, $rpm_src_path, $rpm_dst_path, $arch, @extra_groups_and_packages) = @ARGV;`
 
-if (!-e $comps_file)
-{
-    print_usage ("Can't find '$comps_file'");
-}
-if (!-e $rpm_src_path)
-{
-    print_usage ("RPM source path '$rpm_src_path' does not exist");
-}
-if (!-e $rpm_dst_path)
-{
-    print_usage ("RPM destination path '$rpm_dst_path' does not exist");
-}
-if (!$arch)
-{
-    print_usage ("Architecture not specified");
-}
+`if (!-e $comps_file)`
+`{`
+    `print_usage ("Can't find '$comps_file'");`
+`}`
+`if (!-e $rpm_src_path)`
+`{`
+    `print_usage ("RPM source path '$rpm_src_path' does not exist");`
+`}`
+`if (!-e $rpm_dst_path)`
+`{`
+    `print_usage ("RPM destination path '$rpm_dst_path' does not exist");`
+`}`
+`if (!$arch)`
+`{`
+    `print_usage ("Architecture not specified");`
+`}`
 
-@desired_groups = ('core', 'base', 'grub2');
-foreach (@extra_groups_and_packages)
-{
-    push (@desired_groups, $_);
-}
+`@desired_groups = ('core', 'base', 'grub2');`
+`foreach (@extra_groups_and_packages)`
+`{`
+    `push (@desired_groups, $_);`
+`}`
 
-$regex = '^(' . join ('|', @desired_groups) . ')$';
+`$regex = '^(' . join ('|', @desired_groups) . ')$';`
 
-print "reading $comps_file...\n";
-print "getting RPMs from $rpm_src_path...\n";
+`print "reading $comps_file...\n";`
+`print "getting RPMs from $rpm_src_path...\n";`
 
-$xml = new XML::Simple;
-$comps = $xml->XMLin($comps_file);
+`$xml = new XML::Simple;`
+`$comps = $xml->XMLin($comps_file);`
 
-$cmd = "rm $rpm_dst_path/*";
-print "$cmd\n";
-`$cmd`;
+`$cmd = "rm $rpm_dst_path/*";`
+`print "$cmd\n";`
+``$cmd`;`
 
-%copied_groups = {};
-%copied_packages = {};
+`%copied_groups = {};`
+`%copied_packages = {};`
 
-foreach $group (@{$comps->{group}})
-{
-    $id = $group->{id};
-    if ($id !~ m#$regex#)
-    {
-        next;
-    }
+`foreach $group (@{$comps->{group}})`
+`{`
+    `$id = $group->{id};`
+    `if ($id !~ m#$regex#)`
+    `{`
+        `next;`
+    `}`
 
-    print "#### group \@$id\n";
-    $packagelist = $group->{packagelist};
-    foreach $pr (@{$packagelist->{packagereq}})
-    {
-        if ($pr->{type} eq 'optional' || $pr->{type} eq 'conditional')
-        {
-            next;
-        }
+    `print "#### group \@$id\n";`
+    `$packagelist = $group->{packagelist};`
+    `foreach $pr (@{$packagelist->{packagereq}})`
+    `{`
+        `if ($pr->{type} eq 'optional' || $pr->{type} eq 'conditional')`
+        `{`
+            `next;`
+        `}`
 
-        $cmd = "cp $rpm_src_path/" . $pr->{content} . "-[0-9]*.$arch.rpm"
-                . " $rpm_src_path/" . $pr->{content} . "-[0-9]*.noarch.rpm $rpm_dst_path";
-        print "$cmd\n";
-        `$cmd 2>&1`;
+        `$cmd = "cp $rpm_src_path/" . $pr->{content} . "-[0-9]*.$arch.rpm"`
+                `. " $rpm_src_path/" . $pr->{content} . "-[0-9]*.noarch.rpm $rpm_dst_path";`
+        `print "$cmd\n";`
+        ``$cmd 2>&1`;`
 
-        $copied_packages{$pr->{content}} = 1;
-    }
+        `$copied_packages{$pr->{content}} = 1;`
+    `}`
 
-    $copied_groups{$group} = 1;
-}
+    `$copied_groups{$group} = 1;`
+`}`
 
-foreach $group (@desired_groups)
-{
-    if ($copied_groups{$group})
-    {
-        next;
-    }
+`foreach $group (@desired_groups)`
+`{`
+    `if ($copied_groups{$group})`
+    `{`
+        `next;`
+    `}`
 
-    $cmd = "cp $rpm_src_path/" . $group . "-[0-9]*.$arch.rpm"
-            . " $rpm_src_path/" . $group . "-[0-9]*.noarch.rpm $rpm_dst_path";
-    print "$cmd\n";
-    `$cmd 2>&1`;
-}
+    `$cmd = "cp $rpm_src_path/" . $group . "-[0-9]*.$arch.rpm"`
+            `. " $rpm_src_path/" . $group . "-[0-9]*.noarch.rpm $rpm_dst_path";`
+    `print "$cmd\n";`
+    ``$cmd 2>&1`;`
+`}`
 
-sub print_usage
-{
-    my ($msg) = @_;
+`sub print_usage`
+`{`
+    `my ($msg) = @_;`
 
-    ($msg) && print "$msg\n\n";
+    `($msg) && print "$msg\n\n";`
 
-    print <<__TEXT__;
+    `print <<__TEXT__;`
 
-parse_comps.pl comps_file rpm_src_path arch [xtra_grps_and_pkgs]
+`parse_comps.pl comps_file rpm_src_path arch [xtra_grps_and_pkgs]`
 
-    comps_file           the full path to the comps.xml file (as provided
-                         in the original distro
+    `comps_file           the full path to the comps.xml file (as provided`
+                         `in the original distro`
 
-    rpm_src_path         the full path to the directory of all RPMs from
-                         the distro
+    `rpm_src_path         the full path to the directory of all RPMs from`
+                         `the distro`
 
-    rpm_dst_path         the full path to the directory where you want
-                         to save the RPMs for your kickstart
+    `rpm_dst_path         the full path to the directory where you want`
+                         `to save the RPMs for your kickstart`
 
-    arch                 the target system architecture (e.g. x86_64)
+    `arch                 the target system architecture (e.g. x86_64)`
 
-    xtra_grps_and_pkgs   a list of extra groups and packages, separated by spaces
+    `xtra_grps_and_pkgs   a list of extra groups and packages, separated by spaces`
 
 
-__TEXT__
+`__TEXT__`
 
-    exit;
-}
+    `exit;`
+`}`
 
 
 
