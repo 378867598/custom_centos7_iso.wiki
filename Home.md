@@ -6,11 +6,17 @@
 1.    建立子目录
 
 ~/kickstart_build
+
     +-- isolinux
+
     | +-- images
+
     | +-- ks
+
     | +-- LiveOS
+
     | +-- Packages
+
 +-- utils
 
 2.    从将所有centos镜像中的文件复制到~/kickstart_build/isolinux 目录
