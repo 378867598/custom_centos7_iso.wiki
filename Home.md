@@ -91,6 +91,8 @@ mkisofs -o /root/custom.iso -b isolinux.bin -c boot.cat -no-emul-boot -boot-load
 六、       脚本
 
 1.gather_packages.pl
+
+
 _#!/usr/bin/perl_
 
 use XML::Simple;
